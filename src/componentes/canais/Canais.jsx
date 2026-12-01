@@ -133,10 +133,6 @@ useEffect(() => {
     return url;
   }, []);
 
-  // toggle like: se não logado, abre popup login.
-  // se já curtiu -> remove like (decrementa contagem, min 0)
-  // se não curtiu -> adiciona like (incrementa contagem)
-
   const toggleLike = (videoId) => {
   if (!user) {
     setShowPopupLogin(true);
