@@ -261,68 +261,104 @@ useEffect(() => {
   setConfirmarRedirecionamento(true);
 };
 
-  const Heart = ({ filled, size = 16, className = "" }) => {
-    const [usuarioLogado, setUsuarioLogado] = useState({});
+  // const Heart = ({ filled, size = 16, className = "" }) => {
+  //   const [usuarioLogado, setUsuarioLogado] = useState({});
 
-    const [user, setUser] = useState({
-      data: localStorage.getItem("user")
-        ? JSON.parse(localStorage.getItem("user"))
-          : {
-                nomeCompleto: "Nome Completo (Sem Login)",
-                nomeUsuario: "stemgirl",
-                email: "exemplo@stemgirls.com.br",
-                role: "USUARIO",
-                sobre: "Digite aqui um pequeno texto sobre você!",
-                joinDate: "2024-01-01T00:00:00Z",
-            }
-    });
+  //   const [user, setUser] = useState({
+  //     data: localStorage.getItem("user")
+  //       ? JSON.parse(localStorage.getItem("user"))
+  //         : {
+  //               nomeCompleto: "Nome Completo (Sem Login)",
+  //               nomeUsuario: "stemgirl",
+  //               email: "exemplo@stemgirls.com.br",
+  //               role: "USUARIO",
+  //               sobre: "Digite aqui um pequeno texto sobre você!",
+  //               joinDate: "2024-01-01T00:00:00Z",
+  //           }
+  //   });
 
-    useEffect(() => {
-      if (user.data.nomeUsuario != null) {
-        setUsuarioLogado({
-          nomeUsuario: user.data.nomeUsuario,
-          role: user.data.role
-        });
-      } else if (empresa.data.nomeEmpresa != null) {
-        setUsuarioLogado({
-          nomeUsuario: empresa.data.nomeEmpresa,
-          role: empresa.data.role
-        });
-      }
-    }, []);
+  //   useEffect(() => {
+  //     if (user.data.nomeUsuario != null) {
+  //       setUsuarioLogado({
+  //         nomeUsuario: user.data.nomeUsuario,
+  //         role: user.data.role
+  //       });
+  //     } else if (empresa.data.nomeEmpresa != null) {
+  //       setUsuarioLogado({
+  //         nomeUsuario: empresa.data.nomeEmpresa,
+  //         role: empresa.data.role
+  //       });
+  //     }
+  //   }, []);
 
-    return filled ? (
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width={size}
-        height={size}
-        viewBox="0 0 24 24"
-        fill="currentColor"
-        className={`transform transition-transform duration-200 ${className}`}
-        aria-hidden
-      >
-        <path d="M12 21s-6.5-4.35-9-7.1C-1 10 3.6 4 7.5 6.3 9 7.5 12 10.2 12 10.2s3-2.7 4.5-3.9C20.4 4 25 10 21 13.9c-2.5 2.8-9 6.9-9 6.9z" />
-      </svg>
-    ) : (
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width={size}
-        height={size}
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        className={className || "text-gray-600"}
-        aria-hidden
-      >
-        <path
-          d="M20.8 7.6c-1.7-3-5.2-4.1-8-2.7-1 .5-1.9 1.4-2.4 2.3-.5-.9-1.4-1.8-2.4-2.3-2.8-1.4-6.3-.3-8 2.7-2.1 3.7-.1 8.4 5.3 12.1L12 22l2.5-2.6c5.4-3.7 7.4-8.4 5.3-12.1z"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
-    );
-  };
+  //   return filled ? (
+  //     <svg
+  //       xmlns="http://www.w3.org/2000/svg"
+  //       width={size}
+  //       height={size}
+  //       viewBox="0 0 24 24"
+  //       fill="currentColor"
+  //       className={`transform transition-transform duration-200 ${className}`}
+  //       aria-hidden
+  //     >
+  //       <path d="M12 21s-6.5-4.35-9-7.1C-1 10 3.6 4 7.5 6.3 9 7.5 12 10.2 12 10.2s3-2.7 4.5-3.9C20.4 4 25 10 21 13.9c-2.5 2.8-9 6.9-9 6.9z" />
+  //     </svg>
+  //   ) : (
+  //     <svg
+  //       xmlns="http://www.w3.org/2000/svg"
+  //       width={size}
+  //       height={size}
+  //       viewBox="0 0 24 24"
+  //       fill="none"
+  //       stroke="currentColor"
+  //       className={className || "text-gray-600"}
+  //       aria-hidden
+  //     >
+  //       <path
+  //         d="M20.8 7.6c-1.7-3-5.2-4.1-8-2.7-1 .5-1.9 1.4-2.4 2.3-.5-.9-1.4-1.8-2.4-2.3-2.8-1.4-6.3-.3-8 2.7-2.1 3.7-.1 8.4 5.3 12.1L12 22l2.5-2.6c5.4-3.7 7.4-8.4 5.3-12.1z"
+  //         strokeWidth="1.5"
+  //         strokeLinecap="round"
+  //         strokeLinejoin="round"
+  //       />
+  //     </svg>
+  //   );
+  // };
+
+
+const Heart = ({ filled, size = 16, className = "" }) => {
+  return filled ? (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      className={`transform transition-transform duration-200 ${className}`}
+      aria-hidden
+    >
+      <path d="M12 21s-6.5-4.35-9-7.1C-1 10 3.6 4 7.5 6.3 9 7.5 12 10.2 12 10.2s3-2.7 4.5-3.9C20.4 4 25 10 21 13.9c-2.5 2.8-9 6.9-9 6.9z" />
+    </svg>
+  ) : (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      className={className || "text-gray-600"}
+      aria-hidden
+    >
+      <path
+        d="M20.8 7.6c-1.7-3-5.2-4.1-8-2.7-1 .5-1.9 1.4-2.4 2.3-.5-.9-1.4-1.8-2.4-2.3-2.8-1.4-6.3-.3-8 2.7-2.1 3.7-.1 8.4 5.3 12.1L12 22l2.5-2.6c5.4-3.7 7.4-8.4 5.3-12.1z"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+};
+
 
   const VideoPreview = ({ v }) => {
   const playable = null;

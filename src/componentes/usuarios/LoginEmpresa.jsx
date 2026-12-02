@@ -98,7 +98,7 @@ function LoginEmpresa() {
 
         try {
             const response = await axios.post("http://localhost:8080/empresa/criar", {
-                nome: registerForm.nome,
+                nomeEmpresa: registerForm.nome,
                 cnpj: registerForm.cnpj,
                 email: registerForm.email,
                 senha: registerForm.senha,
@@ -109,7 +109,7 @@ function LoginEmpresa() {
 
             const empresa = response.data;
             localStorage.setItem("user", JSON.stringify(empresa));
-            
+
             alert("Cadastro realizado! Nossa equipe está analisando seus dados. Você será notificado por e-mail quando for aprovado.");
             setModo("sgnup");
 
@@ -123,38 +123,88 @@ function LoginEmpresa() {
     const [showSuccessLoginPopup, setShowSuccessLoginPopup] = useState(false);
 
     const handleLoginSubmit = async (e) => {
-        e.preventDefault();
-        setStatusMessage('');
+    e.preventDefault();
+    setStatusMessage('');
 
-        try {
-            const response = await axios.post("http://localhost:8080/empresa/login", {
-                email: loginForm.email,
+    try {
+        const response = await axios.post(
+            "http://localhost:8080/empresa/login",
+            {
+                email: loginForm.email.trim(),
                 senha: loginForm.senha
-            });
-
-            const empresa = response.data;
-
-            console.log(empresaData);
-
-            if(empresa.status == "PENDENTE"){
-                setStatusMessage("Nossa equipe está analisando seus dados, você será notificado quando acabarmos.");
-                return;
-            }else if(empresa.status == "REPROVADO"){
-                setStatusMessage("Infelizmente, seu cadastro foi reprovado. Entre em contato conosco para mais informações.");
-            }else{
-                localStorage.setItem("user", JSON.stringify(empresa));
             }
+        );
 
-            setShowSuccessLoginPopup(true);
-            
-            setTimeout(() => {
-                navigate("/");
-            }, 900);
-        } catch (error) {
-            const errorMsg = error.response?.data.mensagem || "Verifique suas credenciais.";
-            setStatusMessage(errorMsg);
+        const empresa = response.data;
+
+        console.log("Empresa autenticada:", empresa);
+
+        if (empresa.status === "PENDENTE") {
+            setStatusMessage(
+                "Nossa equipe está analisando seus dados. Você será notificado quando acabarmos."
+            );
+            return;
         }
-    };
+
+        if (empresa.status === "REPROVADO") {
+            setStatusMessage(
+                "Infelizmente, seu cadastro foi reprovado. Entre em contato conosco para mais informações."
+            );
+            return;
+        }
+
+        localStorage.setItem("user", JSON.stringify(empresa));
+
+        setShowSuccessLoginPopup(true);
+
+        setTimeout(() => {
+            navigate("/");
+        }, 900);
+
+    } catch (error) {
+        console.error("Erro no login empresarial:", error);
+
+        const errorMsg =
+            error.response?.data?.mensagem ||
+            error.response?.data?.message ||
+            "Não foi possível realizar o login. Verifique suas credenciais.";
+
+        setStatusMessage(errorMsg);
+    }
+};
+
+    // const handleLoginSubmit = async (e) => {
+    //     e.preventDefault();
+    //     setStatusMessage('');
+
+    //     try {
+    //         const response = await axios.post("http://localhost:8080/empresa/login", {
+    //             email: loginForm.email,
+    //             senha: loginForm.senha
+    //         });
+
+    //         const empresa = response.data;
+
+    //         console.log(empresa);
+
+    //         if (empresa.status == "PENDENTE") {
+    //             setStatusMessage("Nossa equipe está analisando seus dados, você será notificado quando acabarmos.");
+    //             return;
+    //         } else if (empresa.status == "REPROVADO") {
+    //             setStatusMessage("Infelizmente, seu cadastro foi reprovado. Entre em contato conosco para mais informações.");
+    //             return;
+    //         }
+
+    //         setShowSuccessLoginPopup(true);
+
+    //         setTimeout(() => {
+    //             navigate("/");
+    //         }, 900);
+    //     } catch (error) {
+    //         const errorMsg = error.response?.data.mensagem || "Verifique suas credenciais.";
+    //         setStatusMessage(errorMsg);
+    //     }
+    // };
 
     const [modo, setModo] = useState("");
     const [classeAtual, setClasseAtual] = useState("");

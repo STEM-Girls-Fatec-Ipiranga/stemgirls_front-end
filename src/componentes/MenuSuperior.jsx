@@ -122,7 +122,7 @@ const MenuSuperior = () => {
 
               <div className="flex flex-row items-center">
                 <p className="font-semibold text-white text-right">
-                  {`@${user.nomeUsuario}`}
+                  {`@${user.role === "EMPRESA" ? user.nomeEmpresa : user.nomeUsuario}`}
                 </p>
 
                 <button
