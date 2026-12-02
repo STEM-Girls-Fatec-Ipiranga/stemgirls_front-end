@@ -100,7 +100,7 @@ function Parceiros() {
         {
             id: '1',
             name: 'Meninas Digitais',
-            logo: 'M',
+            logo: 'MD',
             description: 'Para que mais mulheres revolucionem a tecnologia!',
             fullDescription: 'O Programa Meninas Digitais, iniciativa da Sociedade Brasileira de Computação (SBC), busca inspirar e incentivar meninas e mulheres jovens a se interessarem pelas áreas de Computação e Tecnologia da Informação. Por meio de oficinas, palestras, mentorias e eventos, o programa promove a inclusão feminina no mundo tech, mostrando que a tecnologia também é um espaço de criatividade, colaboração e impacto social.',
             website: 'https://meninas.sbc.org.br/'
@@ -108,26 +108,18 @@ function Parceiros() {
         {
             id: '2',
             name: 'Fatec Ipiranga',
-            logo: 'F',
+            logo: 'FI',
             description: 'Instituição de ensino técnico e superior',
             fullDescription: 'A STEMGirls nasceu dentro da FATEC Ipiranga, uma instituição de ensino superior reconhecida por sua formação tecnológica de excelência e por incentivar o desenvolvimento de projetos inovadores com impacto social. A faculdade oferece cursos que unem teoria e prática, formando profissionais preparados para o mercado e comprometidos com a transformação da sociedade através da tecnologia.',
             website: 'https://fatecipiranga.cps.sp.gov.br/'
         },
         {
             id: '3',
-            name: 'Tals',
-            logo: 'T',
-            description: 'pipipi popopo',
-            fullDescription: 'nhenhenhe',
-            website: 'https://meta.com'
-        },
-        {
-            id: '4',
-            name: 'Tals',
-            logo: 'T',
-            description: 'pipipi popopo',
-            fullDescription: 'nhanhanha',
-            website: 'https://airbnb.com'
+            name: 'STEM Girls Fatec Ipiranga',
+            logo: 'ST',
+            description: 'Iniciativa que incentiva mulheres nas áreas de STEM.',
+            fullDescription: 'A STEM Girls FATEC Ipiranga é uma iniciativa acadêmica voltada ao incentivo e fortalecimento da presença feminina nas áreas de STEM. Por meio de ações educativas, projetos, eventos e compartilhamento de conhecimentos, busca aproximar meninas e mulheres da tecnologia, promovendo aprendizado, representatividade e oportunidades. É nossa parceira no desenvolvimento de iniciativas que incentivam a inclusão feminina na tecnologia e fortalecem a conexão entre mulheres que compartilham esse propósito.',
+            website: 'https://www.instagram.com/stemgirls_fatecipiranga/'
         }
     ];
 
@@ -206,7 +198,7 @@ function Parceiros() {
                 <div className="max-w-full h-[600px] bg-cover bg-center flex items-center justify-center shadow-[inset_0_0_27px_4px_rgba(0,0,0,0.6)]"
                     style={{ backgroundImage: `url(${fundoSG})` }}
                 >
-                    <div className="m-20 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div className="max-w-5xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8 justify-items-center">
                         {featuredPartners.map((partner) => (
                             <div
                                 key={partner.id}

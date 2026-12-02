@@ -173,39 +173,6 @@ function LoginEmpresa() {
     }
 };
 
-    // const handleLoginSubmit = async (e) => {
-    //     e.preventDefault();
-    //     setStatusMessage('');
-
-    //     try {
-    //         const response = await axios.post("http://localhost:8080/empresa/login", {
-    //             email: loginForm.email,
-    //             senha: loginForm.senha
-    //         });
-
-    //         const empresa = response.data;
-
-    //         console.log(empresa);
-
-    //         if (empresa.status == "PENDENTE") {
-    //             setStatusMessage("Nossa equipe está analisando seus dados, você será notificado quando acabarmos.");
-    //             return;
-    //         } else if (empresa.status == "REPROVADO") {
-    //             setStatusMessage("Infelizmente, seu cadastro foi reprovado. Entre em contato conosco para mais informações.");
-    //             return;
-    //         }
-
-    //         setShowSuccessLoginPopup(true);
-
-    //         setTimeout(() => {
-    //             navigate("/");
-    //         }, 900);
-    //     } catch (error) {
-    //         const errorMsg = error.response?.data.mensagem || "Verifique suas credenciais.";
-    //         setStatusMessage(errorMsg);
-    //     }
-    // };
-
     const [modo, setModo] = useState("");
     const [classeAtual, setClasseAtual] = useState("");
     useEffect(() => {

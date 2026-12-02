@@ -52,7 +52,7 @@ export default function SobreNos() {
     {
       nome: "Ana Clara",
       cargo: "Project Maker",
-      descricao: "Analista de Qualidade",
+      descricao: "Analista de Documentação",
       foto: FotoAna,
       instagram: "https://www.instagram.com/_ana_font_?igsh=YmhjODU1Z3hyNHhw",
       linkedin: "https://www.linkedin.com/in/ana-clara-fontineles?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app",
@@ -61,7 +61,7 @@ export default function SobreNos() {
     {
       nome: "Lethicia Ribeiro",
       cargo: "Analista de Documentação",
-      descricao: "Analista de Qualidade",
+      descricao: "",
       foto: FotoLethicia,
       instagram: "https://www.instagram.com/_lethici4?igsh=MWIyZnRheDJwbmZubw==",
       linkedin: "https://www.linkedin.com/in/lethicia-ribeiro-silva?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app",
@@ -206,13 +206,6 @@ export default function SobreNos() {
             <source src={videoPitch} type="video/mp4" />
             Seu navegador não suporta vídeos.
           </video>
-        </div>
-      </div>
-
-      <div className="mt-[80px] h-[700px] justify-center mx-auto flex flex-col items-center">
-        <h2 className="text-3xl mb-12 font-bold text-center text-gray-800 mb-10">Apresentação</h2>
-        <div className="w-[65%] h-[70%] text-center bg-gray-300 rounded-[20px] flex items-center justify-center">
-          <CirclePlay className="w-12 h-12 text-white" />
         </div>
       </div> 
 
